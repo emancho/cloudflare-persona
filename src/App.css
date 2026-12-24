@@ -1,28 +1,4 @@
 /*================= Responsive Styling for Desktop/Mobile =================*/
-/* Change layout for mobile devices */
-@media (max-width: 830px) {
-  .navbar {
-    flex-direction: column;
-  }
-  .nav-item {
-    width: 100%;
-  }
-  .nav-links {
-    flex-direction: column; /* Change to vertical layout */
-  }
-}
-
-/* Change layout for larger screens */
-@media (min-width: 769px) {
-  .navbar {
-    flex-direction: row;
-  }
-  .nav-item {
-    flex: 1; /* Makes items evenly distribute in the row */
-    text-align: center; /* Center-align text */
-  }
-}
-
 /* Responsive Design: Adjust for smaller screens if necessary */
 @media screen and (max-width: 600px) {
   .container {
@@ -78,6 +54,44 @@ body {
   color: black;
 }
 
+/* Burger button for mobile navigation */
+.nav-hamburger {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 12px;
+  border: 0;
+  background-color: transparent;
+  color: white;
+  cursor: pointer;
+}
+
+.nav-hamburger:hover {
+  background-color: #444;
+}
+
+.nav-hamburger svg {
+  font-size: 28px;
+}
+
+@media (max-width: 830px) {
+  .navbar {
+    justify-content: flex-end;
+    align-items: center;
+    flex-wrap: nowrap;
+    padding: 0 6px;
+    box-sizing: border-box;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-hamburger {
+    display: inline-flex;
+  }
+}
+
 /*==== Image Styling for Radio Episode Image ===*/
 .audio-image {
   max-width: 500px; /* Set maximum width */
@@ -91,53 +105,6 @@ body {
   border: 2px solid white;
 }
 
-/* Container for the progress bar section */
-.progress-bar {
-  width: 75%;           /* Full width of the container */
-  margin: 0 auto;       /* Center the progress bar */
-  display: block;       /* Make it a block element */
-  height: 8px;          /* Adjust the height to increase thickness */
-  appearance: none;     /* Remove default styling */
-  background: #ccc;     /* Background color of the track */
-  border-radius: 5px;   /* Rounded corners */
-  outline: none;        /* Remove outline */
-}
-
-.progress-bar::-webkit-slider-thumb {
-  width: 16px;          /* Size of the thumb */
-  height: 16px;         /* Same as width to make it square */
-  background: #eff1dc;     /* Color of the thumb */
-  border-radius: 50%;   /* Make the thumb circular */
-  cursor: pointer;      /* Change cursor on hover */
-  appearance: none;     /* Remove default styling */
-}
-
-.progress-bar::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
-  background: #eff1dc;
-  border-radius: 50%;
-  cursor: pointer;
-  appearance: none;
-}
-
-.progress-bar::-ms-thumb {
-  width: 16px;
-  height: 16px;
-  background: #eff1dc;
-  border-radius: 50%;
-  cursor: pointer;
-  appearance: none;
-}
-
-
-/* Time display of radio progress bar */
-.time {
-  font-family: Arial, sans-serif;
-  font-size: 17px;
-  color: #333;
-}
-
 .episode_listing{
   padding-top: 25px;
 }
@@ -146,10 +113,24 @@ body {
 .animated-text{
   color: #0a3e0a;
   text-align: center;
-  font-size: 3.75rem;;
+  font-size: clamp(1.75rem, 6.5vw + 0.5rem, 3.75rem);
   font-style: italic; /* Italic font style */
   font-weight: bold;  /* Bold font weight */
   font-family: Roboto, sans-serif; /* Custom font family */
+  line-height: 1.15;
+  letter-spacing: 0.015em;
+  word-spacing: 0.06em;
+  text-wrap: balance;
+  max-width: 100%;
+  overflow-wrap: break-word;
+}
+
+@media (max-width: 599px) {
+  .animated-text {
+    line-height: 1.1;
+    letter-spacing: 0.01em;
+    word-spacing: 0.04em;
+  }
 }
 
 .song-subHeader{

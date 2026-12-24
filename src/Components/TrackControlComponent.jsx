@@ -29,7 +29,8 @@ const RadioContentDisplay = {
 
 // The sx prop for the progress bar section
 const ProgressBarSectionStyle = {
-  padding: '40px 0',  // Adjust the value '20px' as needed for top and bottom padding
+  width: '100%',
+  padding: { xs: '24px 0', md: '40px 0' },
 };
 
 //=== The style utlity for the Select component in the Dropdown selection
@@ -72,7 +73,6 @@ const TrackControlComponent = memo(({
   audioRef,
   setDuration,
   duration,
-  progressBarRef,
   timeProgress,
   setTimeProgress,
   handleNext,
@@ -85,9 +85,6 @@ const TrackControlComponent = memo(({
   const onLoadedMetadata = () => {
     const seconds = audioRef.current.duration;
     setDuration(seconds);
-    if (progressBarRef.current) {
-      progressBarRef.current.max = seconds;
-    }
   };
 
   // Handles track end behavior
@@ -147,10 +144,10 @@ const TrackControlComponent = memo(({
       {/* Progress Bar Section */}
       <Grid sx={ProgressBarSectionStyle}>
         <ProgressBar
-          progressBarRef={progressBarRef}
           audioRef={audioRef}
           timeProgress={timeProgress}
           duration={duration}
+          setTimeProgress={setTimeProgress}
         />
       </Grid>
 
@@ -159,8 +156,6 @@ const TrackControlComponent = memo(({
         <Controls
           trackIndex={trackIndex}
           audioRef={audioRef}
-          progressBarRef={progressBarRef}
-          duration={duration}
           setTimeProgress={setTimeProgress}
           handleNext={handleNext}
           handlePrev={handlePrev}

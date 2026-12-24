@@ -32,9 +32,8 @@ function RadioPage() {
   const [isPlaying, setIsPlaying] = useState(false);
   const [initialSelect, setTrack] = useState(false); 
   
-  // Mutable ref objects tied to the audio and progress bar
+  // Mutable ref object tied to the audio element
   const audioRef = useRef(null);
-  const progressBarRef = useRef(null);
 
   // The function that handles the changing of the episodes using the dropdown
   const handleTrackSelect = useCallback((event) => {
@@ -95,11 +94,6 @@ function RadioPage() {
       // Set the current time of the audio to the timestamp
       audioRef.current.currentTime = timestamp;
       
-      // Update progress bar value
-      if (progressBarRef.current) {
-        progressBarRef.current.value = timestamp;
-      }
-      
       // Update time progress state
       setTimeProgress(timestamp);
       
@@ -108,7 +102,7 @@ function RadioPage() {
         setIsPlaying(true);
       }
     }
-  }, [audioRef, progressBarRef]);
+  }, [audioRef]);
 
   return (
     <WebpageTemplate
@@ -128,7 +122,6 @@ function RadioPage() {
               onTrackChange={handleTrackSelect}
               audioRef={audioRef}
               setDuration={setDuration}
-              progressBarRef={progressBarRef}
               handleNext={handleNext}
               handlePrev={handlePrev}
               timeProgress={timeProgress}
